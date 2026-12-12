@@ -3,9 +3,15 @@ import React, { useEffect, useRef } from 'react'
 const N = 20
 const CW = 60, CH = 85, HW = 30, HH = 42.5
 
-// Drop your project photos into New website/hero/ named 1.jpg, 2.jpg … 20.jpg
-// Supported formats: .jpg .jpeg .png .webp
-const IMAGES = Array.from({ length: 20 }, (_, i) => `/hero/${i + 1}.png`)
+// Hero photos live in public/hero/, named after the glass type they depict.
+// Order must match LABELS below (index-for-index).
+const IMAGES = [
+  '/hero/tempered-glass.png', '/hero/laminated-safety.png', '/hero/bullet-resistant.png', '/hero/acoustic-glass.png',
+  '/hero/smart-glass.png', '/hero/fire-rated.png', '/hero/curved-glass.png', '/hero/frosted-privacy.png',
+  '/hero/uv-protected.png', '/hero/heat-strengthened.png', '/hero/ceramic-printed.png', '/hero/anti-reflective.png',
+  '/hero/insulated-units.png', '/hero/decorative-glass.png', '/hero/security-glass.png', '/hero/mirror-glass.png',
+  '/hero/structural-glass.png', '/hero/spandrel-glass.png', '/hero/wired-glass.png', '/hero/pattern-glass.png',
+]
 const LABELS = [
   'Tempered Glass','Laminated Safety','Bullet Resistant','Acoustic Glass',
   'Smart Glass','Fire Rated','Curved Glass','Frosted Privacy',
