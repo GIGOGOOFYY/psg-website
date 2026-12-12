@@ -503,6 +503,18 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .iso-cert-num { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--green-800); }
 .iso-cert-label { font-size: 10px; color: var(--text-light); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
 
+.cert-grid { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.cert-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; }
+.cert-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.cert-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sage-bg); border-bottom: 1px solid var(--border); }
+.cert-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.cert-info { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.cert-issuer { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-600); }
+.cert-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--text-dark); line-height: 1.3; }
+.cert-info p { font-size: 12px; color: var(--text-light); line-height: 1.4; }
+.cert-view { font-size: 11px; letter-spacing: 1px; color: var(--green-700); margin-top: 6px; transition: letter-spacing 0.25s; }
+.cert-card:hover .cert-view { letter-spacing: 2px; }
+
 /* ── CONTACT ── */
 .contact-section { background: var(--sage-bg); padding: 100px 0; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 100px; }
@@ -651,6 +663,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
   .iso-strip .container { flex-direction: column; text-align: center; }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .text-reveal-inner { height: 200vh; }
   .text-reveal-words { font-size: clamp(18px, 5vw, 28px); }
   .arch-bg-text, .auto-bg-text, .bullet-bg-text { font-size: clamp(44px, 14vw, 80px); padding-left: 20px; top: 20px; }
@@ -661,6 +674,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .client-chip img { height: 28px; max-width: 80px; }
 }
 @media (max-width: 480px) {
+  .cert-grid { grid-template-columns: 1fr; }
   .text-reveal-words { font-size: clamp(16px, 4.5vw, 22px); }
   .text-reveal-inner { height: 180vh; }
   .arch-bg-text, .auto-bg-text, .bullet-bg-text { font-size: clamp(36px, 13vw, 60px); }
