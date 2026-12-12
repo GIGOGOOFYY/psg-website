@@ -13,9 +13,9 @@ const IMAGES = [
   '/hero/structural-glass.png', '/hero/spandrel-glass.png', '/hero/wired-glass.png', '/hero/pattern-glass.png',
 ]
 const LABELS = [
-  'Tempered Glass','Laminated Safety','Bullet Resistant','Acoustic Glass',
+  'Tempered Glass','Laminated Glass','Bullet Resistant','Acoustic Glass',
   'Smart Glass','Fire Rated','Curved Glass','Frosted Privacy',
-  'UV Protected','Heat Strengthened','Ceramic Printed','Anti-Reflective',
+  'UV Protected','Heat Strengthened Glass','Ceramic Print Glass','Anti Reflective Glass',
   'Insulated Units','Decorative Glass','Security Glass','Mirror Glass',
   'Structural Glass','Spandrel Glass','Wired Glass','Pattern Glass',
 ]
@@ -54,9 +54,8 @@ export default function Hero() {
       const img = document.createElement('img'); img.src = IMAGES[i]; img.alt = LABELS[i]; img.loading = 'lazy'
       front.appendChild(img)
       const back = document.createElement('div'); back.className = 'mc-b'
-      const bv = document.createElement('div'); bv.className = 'mc-bv'; bv.textContent = 'PSG'
       const bt = document.createElement('div'); bt.className = 'mc-bt'; bt.textContent = LABELS[i]
-      back.appendChild(bv); back.appendChild(bt)
+      back.appendChild(bt)
       inner.appendChild(front); inner.appendChild(back)
       wrap.appendChild(inner); cardsEl.appendChild(wrap)
       s.cardEls.push(wrap)
@@ -160,10 +159,12 @@ export default function Hero() {
         ? Math.max(0, 1 - morphVal * 2.5)
         : (s.introPhase === 'scatter' ? 0 : 1)
       introEl.style.opacity = introOp
-      introEl.style.pointerEvents = introOp < 0.05 ? 'none' : 'auto'
+      // Note: intro/arc wrappers (and their text) stay pointer-events:none always (set
+      // in CSS) so their large invisible bounding boxes never block hover/clicks on the
+      // hero cards behind them. Only the actual button elements inside .hero-actions are
+      // re-enabled, via ".hero-actions > * { pointer-events: auto }" in CSS.
       const arcOp = s.introPhase === 'scroll' ? clamp((morphVal - 0.8) / 0.2, 0, 1) : 0
       arcEl.style.opacity = arcOp
-      arcEl.style.pointerEvents = arcOp > 0.1 ? 'auto' : 'none'
     }
 
     seedScatter()
