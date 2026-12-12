@@ -77,9 +77,9 @@ function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Tempered &amp; Safety Glass Manufacturer in Pakistan | PSG</title>
+        <title>Pakistan Safety Glass Works | Crafting Excellence Since 1969</title>
         <meta name="description" content="PSG manufactures tempered, laminated, and insulated glass for buildings and facades across Pakistan. Family-owned since 1969. Request a quote." />
-        <meta property="og:title" content="Tempered & Safety Glass Manufacturer in Pakistan | PSG" />
+        <meta property="og:title" content="Pakistan Safety Glass Works | Crafting Excellence Since 1969" />
         <meta property="og:description" content="Pakistan Safety Glass — leading manufacturer of architectural safety glass since 1969. Tempered, laminated, bullet-resistant, fire-rated, and energy-efficient glass." />
         <meta property="og:url" content="https://www.pakistansafetyglass.com.pk/" />
         <meta property="og:type" content="website" />

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Helmet } from 'react-helmet-async'
 
 function BrandLogo({ brand }) {
   const [failed, setFailed] = useState(false)
@@ -193,6 +194,13 @@ const solutions = {
   },
 }
 
+const seoOverrides = {
+  facade: { title: 'Glass Facade Pakistan | Curtain Wall Glazing — PSG', description: "PSG engineers curtain wall, point-fixed and structural glazing facades for towers & institutions across Pakistan. Request a quote." },
+  acm: { title: 'ACM Cladding Pakistan | Alucobond Panels — PSG', description: 'Aluminium composite panel (ACM/Alucobond) cladding by PSG — weatherproof, lightweight facades for commercial buildings in Pakistan. Request a quote.' },
+  hardware: { title: 'Glass Hardware Pakistan | Architectural Fittings — PSG', description: 'Architectural glass hardware and fittings supplied by PSG — patch fittings, spiders & door hardware across Pakistan. Request a quote.' },
+  skylight: { title: 'Skylight Glass Pakistan | Overhead Glazing — PSG', description: 'Skylight and overhead glazing solutions by PSG — structural glass roofing for commercial & residential projects in Pakistan. Request a quote.' },
+}
+
 export default function SolutionPage({ slug }) {
   const data = solutions[slug]
   const ref = useRef(null)
@@ -210,8 +218,33 @@ export default function SolutionPage({ slug }) {
 
   if (!data) return null
 
+  const canonical = `https://www.pakistansafetyglass.com.pk/solutions/${slug}`
+  const seo = seoOverrides[slug] || {
+    title: `${data.title} Pakistan | PSG`,
+    description: data.intro.length > 150 ? `${data.intro.slice(0, 147)}...` : data.intro,
+  }
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: data.title,
+    description: data.intro,
+    provider: { '@id': 'https://www.pakistansafetyglass.com.pk/#business' },
+    areaServed: 'Pakistan',
+    url: canonical,
+  }
+
   return (
     <div className="sol-page" ref={ref}>
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href={canonical} />
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      </Helmet>
       {/* Hero */}
       <div className="sol-hero" data-reveal style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', padding: '100px 0 40px' }}>
         <div className="container">

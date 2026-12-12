@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Helmet } from 'react-helmet-async'
 
 function SupplierLogo({ s }) {
   const [failed, setFailed] = useState(false)
@@ -168,6 +169,25 @@ const productData = {
   },
 }
 
+const seoData = {
+  'saif-lam': {
+    title: 'Laminated Glass Pakistan | Saif Lam — PSG',
+    description: 'Saif Lam laminated safety glass by PSG — PVB-interlayer glass for windscreens, facades & security glazing in Pakistan. Request a quote.',
+  },
+  'saif-curve': {
+    title: 'Curved Tempered Glass Pakistan | Saif Curve — PSG',
+    description: 'Saif Curve bent tempered glass by PSG — precision-curved safety glass for facades and automotive use across Pakistan. Request a quote.',
+  },
+  'saif-tough': {
+    title: 'Tempered Safety Glass Pakistan | Saif Tough — PSG',
+    description: 'Saif Tough tempered safety glass by PSG — 4-5x stronger than annealed glass, for facades, doors & automotive in Pakistan. Request a quote.',
+  },
+  'saif-cool': {
+    title: 'Double Glazed Insulating Glass Pakistan | Saif Cool — PSG',
+    description: 'Saif Cool double-glazed insulating glass units (IGU) by PSG — energy-efficient glazing for buildings across Pakistan. Request a quote.',
+  },
+}
+
 export default function AutomotiveProductPage({ slug }) {
   useEffect(() => { window.scrollTo(0, 0) }, [slug])
 
@@ -179,8 +199,35 @@ export default function AutomotiveProductPage({ slug }) {
     </div>
   )
 
+  const seo = seoData[slug]
+  const canonical = `https://www.pakistansafetyglass.com.pk/automotive/${slug}`
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${p.brand} ${p.suffix}`,
+    description: p.desc,
+    brand: { '@type': 'Brand', name: 'Pakistan Safety Glass' },
+    manufacturer: { '@id': 'https://www.pakistansafetyglass.com.pk/#business' },
+    material: p.specs.find(s => s.label === 'Construction')?.value || 'Safety Glass',
+    category: p.type,
+    url: canonical,
+    offers: { '@type': 'Offer', priceCurrency: 'PKR', availability: 'https://schema.org/InStock', url: canonical },
+  }
+
   return (
     <>
+      {seo && (
+        <Helmet>
+          <title>{seo.title}</title>
+          <meta name="description" content={seo.description} />
+          <meta property="og:title" content={seo.title} />
+          <meta property="og:description" content={seo.description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:type" content="product" />
+          <link rel="canonical" href={canonical} />
+          <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+        </Helmet>
+      )}
       {/* Hero */}
       <div className="auto-prod-hero">
         <div className="container">

@@ -139,11 +139,12 @@ All images: use descriptive `alt` text with keyword + location where natural.
 | Canonical URLs per page | ✅ Done |
 | 404 page | ✅ Done |
 | `serve -s` SPA fallback (Railway) | ✅ Done |
-| Image alt text audit | ⏳ TODO |
-| Product JSON-LD schema per product page | ⏳ TODO |
-| Service JSON-LD per solution page | ⏳ TODO |
-| Google Search Console setup | ⏳ TODO |
-| Google Analytics / GA4 | ⏳ TODO |
+| Image alt text audit | ✅ Done (all `<img>` already had `alt`) |
+| Product JSON-LD schema per product page | ✅ Done (AutomotiveProductPage.jsx) |
+| Service JSON-LD per solution page | ✅ Done (SolutionPage.jsx) |
+| Google Search Console setup | ⏳ TODO — needs manual verification by site owner |
+| Google Analytics / GA4 | ⏳ TODO — needs GA4 property + measurement ID from site owner |
+| Backlinks / off-page SEO | ⏳ TODO — see Milestone 5 below, manual outreach required |
 
 ---
 
@@ -181,3 +182,16 @@ Template from audit (Section 6) for Saif Tough — adapt for each product.
 ---
 
 *Follow MASTER_SEO.md when Claude builds any new page. Say "Follow MASTER_SEO.md" in your prompt.*
+
+## Milestone 5 — Backlinks & Off-Page SEO (requires manual action)
+
+Backlinks can't be auto-generated — they require the business to be listed or mentioned by other real sites. Concrete next steps:
+
+1. **Free Pakistani business directories** — submit PSG with consistent NAP (name/address/phone matching MASTER_SEO.md exactly): Yellow Pages Pakistan, Brandsynario business listings, Pakistan Yellow Pages, Hamariweb Business.
+2. **Google Business Profile** — claim/verify as "Glass supplier" category (see Milestone 3), drives local-pack visibility and a trusted backlink-equivalent signal.
+3. **Industry associations** — Pakistan Glass Manufacturers Association, Korangi Association of Trade & Industry (KATI) member directory — PSG is Korangi-based, likely eligible.
+4. **Supplier/partner reciprocal links** — ask Saint-Gobain, Guardian Glass, and PVB suppliers (Eastman, Kuraray, DuPont) if PSG qualifies for their "certified processor" partner/dealer locator pages — these are high-authority backlinks.
+5. **Press mentions** — any trade press coverage of projects (LuckyOne Mall, Packages Mall, Aga Khan University) can be pitched to construction/architecture trade publications with a link back.
+6. **Guest content** — the 8 educational articles planned in Milestone 2 can be adapted as guest posts for Pakistani construction/architecture blogs, each linking back to the relevant product/solution page.
+
+None of this can be done from inside the codebase — it's manual outreach/listings work for whoever manages PSG's marketing.
