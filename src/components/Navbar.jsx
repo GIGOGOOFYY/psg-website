@@ -59,6 +59,15 @@ const NAV = [
   { label: 'Careers', href: '/careers' },
 ]
 
+function goToHash(e, href) {
+  if (href.startsWith('/#') && window.location.pathname === '/') {
+    e.preventDefault()
+    const hash = href.slice(1) // keep leading '#'
+    window.history.pushState(null, '', hash)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  }
+}
+
 function DropdownItem({ item, close }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
@@ -72,7 +81,7 @@ function DropdownItem({ item, close }) {
   if (!item.dropdown) {
     return (
       <li>
-        <a href={item.href} onClick={close}>{item.label}</a>
+        <a href={item.href} onClick={e => { goToHash(e, item.href); close() }}>{item.label}</a>
       </li>
     )
   }
@@ -93,7 +102,7 @@ function DropdownItem({ item, close }) {
       <ul className="nav-dropdown" role="menu">
         {item.dropdown.map(sub => (
           <li key={sub.label} role="none">
-            <a href={sub.href} onClick={() => { setOpen(false); close() }} role="menuitem">{sub.label}</a>
+            <a href={sub.href} onClick={e => { goToHash(e, sub.href); setOpen(false); close() }} role="menuitem">{sub.label}</a>
           </li>
         ))}
       </ul>
@@ -137,7 +146,7 @@ export default function Navbar({ currentPage = 'home' }) {
           ))}
         </ul>
 
-        <a href="/#contact" className="nav-cta">Get In Touch</a>
+        <a href="/#contact" className="nav-cta" onClick={e => goToHash(e, '/#contact')}>Get In Touch</a>
         <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(o => !o)}>
           <span /><span /><span />
         </button>
@@ -159,15 +168,15 @@ export default function Navbar({ currentPage = 'home' }) {
             {mobileExpanded === item.label && (
               <ul className="nav-mobile-sub">
                 {item.dropdown.map(sub => (
-                  <li key={sub.label}><a href={sub.href} onClick={close}>{sub.label}</a></li>
+                  <li key={sub.label}><a href={sub.href} onClick={e => { goToHash(e, sub.href); close() }}>{sub.label}</a></li>
                 ))}
               </ul>
             )}
           </li>
         ) : (
-          <li key={item.label}><a href={item.href} onClick={close}>{item.label}</a></li>
+          <li key={item.label}><a href={item.href} onClick={e => { goToHash(e, item.href); close() }}>{item.label}</a></li>
         ))}
-        <li><a href="/#contact" onClick={close}>Get In Touch</a></li>
+        <li><a href="/#contact" onClick={e => { goToHash(e, '/#contact'); close() }}>Get In Touch</a></li>
       </ul>
     </nav>
   )
