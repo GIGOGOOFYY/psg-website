@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 
 const NAV = [
   {
@@ -59,18 +60,33 @@ const NAV = [
   { label: 'Careers', href: '/careers' },
 ]
 
-function goToHash(e, href) {
-  if (href.startsWith('/#') && window.location.pathname === '/') {
+// Builds a click handler that uses React Router's own navigate() so useLocation()
+// (and the hash-scroll effect on HomePage) reliably updates, instead of relying on
+// plain <a> browser navigation which React Router doesn't always pick up on same-path
+// hash changes.
+function makeHashHandler(navigate, pathname) {
+  return (e, href) => {
+    if (!href.includes('#')) return
+    const [path, hash] = href.split('#')
+    const targetPath = path || '/'
     e.preventDefault()
-    const hash = href.slice(1) // keep leading '#'
-    window.history.pushState(null, '', hash)
-    window.dispatchEvent(new PopStateEvent('popstate'))
+    if (pathname === targetPath) {
+      // Force the effect to re-run even if the hash string is unchanged
+      // (e.g. clicking the same link twice) by clearing it first.
+      navigate(targetPath, { replace: true })
+      requestAnimationFrame(() => navigate(`${targetPath}#${hash}`))
+    } else {
+      navigate(`${targetPath}#${hash}`)
+    }
   }
 }
 
 function DropdownItem({ item, close }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const goToHash = makeHashHandler(navigate, location.pathname)
 
   useEffect(() => {
     const handler = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
@@ -114,6 +130,9 @@ export default function Navbar({ currentPage = 'home' }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const goToHash = makeHashHandler(navigate, location.pathname)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
