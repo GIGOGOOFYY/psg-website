@@ -92,7 +92,7 @@ export default function QualityCarePage() {
       {/* Hero */}
       <div className="qc-hero">
         <div className="container">
-          <a href="#about" className="qc-back">← Company</a>
+          <a href="/#about" className="qc-back">← Company</a>
           <span className="label" style={{ display: 'block', marginTop: '20px' }}>Our Commitment</span>
           <h1 className="heading-xl" style={{ marginTop: '10px' }}>
             Quality<br />
@@ -179,7 +179,7 @@ export default function QualityCarePage() {
           <p className="body-md" style={{ maxWidth: '480px', margin: '0 auto 32px' }}>
             Our team is ready to discuss certifications, compliance documents, and custom quality assurance plans for your project.
           </p>
-          <a href="#contact" className="btn-primary">Contact Our Team →</a>
+          <a href="/#contact" className="btn-primary">Contact Our Team →</a>
         </div>
       </section>
 

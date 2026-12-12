@@ -4,59 +4,59 @@ const NAV = [
   {
     label: 'Company',
     dropdown: [
-      { label: 'Who We Are', href: '#about' },
-      { label: 'History', href: '#history' },
-      { label: 'Vision & Mission', href: '#vision' },
-      { label: 'Quality Care', href: '#/quality-care' },
-      { label: 'Certificates', href: '#certificates' },
+      { label: 'Who We Are', href: '/#about' },
+      { label: 'History', href: '/#history' },
+      { label: 'Vision & Mission', href: '/#vision' },
+      { label: 'Quality Care', href: '/quality-care' },
+      { label: 'Certificates', href: '/#certificates' },
     ],
   },
   {
     label: 'Products',
     dropdown: [
-      { label: 'Saif Tough — Tempered', href: '#/automotive/saif-tough' },
-      { label: 'Saif Lam — Laminated', href: '#/automotive/saif-lam' },
-      { label: 'Saif Curve — Bend Tempered', href: '#/automotive/saif-curve' },
-      { label: 'Saif Cool — Double Glaze', href: '#/automotive/saif-cool' },
-      { label: 'Architectural Hardware', href: '#/solutions/hardware' },
-      { label: 'Aluminium Composite Panels', href: '#/solutions/acm' },
-      { label: 'Aluminum Doors & Windows', href: '#/solutions/aluminum' },
-      { label: 'Fire Safety & Security', href: '#/security' },
+      { label: 'Saif Tough — Tempered', href: '/automotive/saif-tough' },
+      { label: 'Saif Lam — Laminated', href: '/automotive/saif-lam' },
+      { label: 'Saif Curve — Bend Tempered', href: '/automotive/saif-curve' },
+      { label: 'Saif Cool — Double Glaze', href: '/automotive/saif-cool' },
+      { label: 'Architectural Hardware', href: '/solutions/hardware' },
+      { label: 'Aluminium Composite Panels', href: '/solutions/acm' },
+      { label: 'Aluminum Doors & Windows', href: '/solutions/aluminum' },
+      { label: 'Fire Safety & Security', href: '/security' },
     ],
   },
   {
     label: 'Solutions',
     dropdown: [
-      { label: 'Façade Solution', href: '#/solutions/facade' },
-      { label: 'Shop Fronts', href: '#/solutions/shopfronts' },
-      { label: 'Skylight', href: '#/solutions/skylight' },
-      { label: 'Aluminum Doors & Windows', href: '#/solutions/aluminum' },
-      { label: 'Shower Cubicle & Railings', href: '#/solutions/shower' },
-      { label: 'Glass Railing', href: '#/solutions/railing' },
-      { label: 'Office Partition', href: '#/solutions/partition' },
-      { label: 'Glass Furniture & Mirrors', href: '#/solutions/furniture' },
-      { label: 'ACM Cladding', href: '#/solutions/acm' },
+      { label: 'Façade Solution', href: '/solutions/facade' },
+      { label: 'Shop Fronts', href: '/solutions/shopfronts' },
+      { label: 'Skylight', href: '/solutions/skylight' },
+      { label: 'Aluminum Doors & Windows', href: '/solutions/aluminum' },
+      { label: 'Shower Cubicle & Railings', href: '/solutions/shower' },
+      { label: 'Glass Railing', href: '/solutions/railing' },
+      { label: 'Office Partition', href: '/solutions/partition' },
+      { label: 'Glass Furniture & Mirrors', href: '/solutions/furniture' },
+      { label: 'ACM Cladding', href: '/solutions/acm' },
     ],
   },
   {
     label: 'Technology',
     dropdown: [
-      { label: 'Tempering', href: '#/technology' },
-      { label: 'Lamination', href: '#/technology' },
-      { label: 'Drilling', href: '#/technology' },
-      { label: 'Grinding', href: '#/technology' },
-      { label: 'Double Glaze', href: '#/technology' },
+      { label: 'Tempering', href: '/technology' },
+      { label: 'Lamination', href: '/technology' },
+      { label: 'Drilling', href: '/technology' },
+      { label: 'Grinding', href: '/technology' },
+      { label: 'Double Glaze', href: '/technology' },
     ],
   },
   {
     label: 'Projects',
     dropdown: [
-      { label: 'Commercial', href: '#/projects/commercial' },
-      { label: 'Residential', href: '#/projects/residential' },
+      { label: 'Commercial', href: '/projects/commercial' },
+      { label: 'Residential', href: '/projects/residential' },
     ],
   },
-  { label: 'Clients', href: '#clients' },
-  { label: 'Careers', href: '#/careers' },
+  { label: 'Clients', href: '/#clients' },
+  { label: 'Careers', href: '/careers' },
 ]
 
 function DropdownItem({ item, close }) {
@@ -117,7 +117,7 @@ export default function Navbar({ currentPage = 'home' }) {
   return (
     <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar" role="navigation" aria-label="Main navigation">
       <div className="container">
-        <a href={currentPage === 'careers' ? '#home' : '#home'} onClick={() => { if (currentPage === 'careers') { window.location.hash = '#home' } }} className="nav-logo" aria-label="Pakistan Safety Glass home">
+        <a href="/" className="nav-logo" aria-label="Pakistan Safety Glass home">
           <div className="nav-logo-mark">
             <img
               src="/logos/psg-logo-nav.png"
@@ -137,7 +137,7 @@ export default function Navbar({ currentPage = 'home' }) {
           ))}
         </ul>
 
-        <a href="#contact" className="nav-cta">Get In Touch</a>
+        <a href="/#contact" className="nav-cta">Get In Touch</a>
         <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setMenuOpen(o => !o)}>
           <span /><span /><span />
         </button>
@@ -167,7 +167,7 @@ export default function Navbar({ currentPage = 'home' }) {
         ) : (
           <li key={item.label}><a href={item.href} onClick={close}>{item.label}</a></li>
         ))}
-        <li><a href="#contact" onClick={close}>Get In Touch</a></li>
+        <li><a href="/#contact" onClick={close}>Get In Touch</a></li>
       </ul>
     </nav>
   )

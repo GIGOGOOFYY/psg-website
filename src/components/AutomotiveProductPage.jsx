@@ -175,7 +175,7 @@ export default function AutomotiveProductPage({ slug }) {
   if (!p) return (
     <div style={{ padding: '160px 0 80px', textAlign: 'center' }}>
       <p>Product not found.</p>
-      <a href="#products">← Back</a>
+      <a href="/">← Back</a>
     </div>
   )
 
@@ -184,7 +184,7 @@ export default function AutomotiveProductPage({ slug }) {
       {/* Hero */}
       <div className="auto-prod-hero">
         <div className="container">
-          <a className="auto-prod-back" href="#automotive">← Saif Glass Products</a>
+          <a className="auto-prod-back" href="/#automotive">← Saif Glass Products</a>
           <span className="label" style={{ display: 'block', marginTop: '16px' }}>{p.type}</span>
           <h1 className="heading-lg auto-prod-hero-title" style={{ marginTop: '8px' }}>
             {p.brand}{' '}
@@ -227,7 +227,7 @@ export default function AutomotiveProductPage({ slug }) {
                 ))}
               </div>
               <div className="auto-prod-cta">
-                <a href="#contact" className="btn-primary">Request a Quote</a>
+                <a href="/#contact" className="btn-primary">Request a Quote</a>
               </div>
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function AutomotiveProductPage({ slug }) {
             <span className="label">Other Products</span>
             <div className="auto-prod-others-row">
               {Object.entries(productData).filter(([s]) => s !== slug).map(([s, op]) => (
-                <a className="auto-prod-other-card" href={`#/automotive/${s}`} key={s}>
+                <a className="auto-prod-other-card" href={`/automotive/${s}`} key={s}>
                   <span className="auto-step-num">{op.num}</span>
                   <h4 className="auto-step-brand">{op.brand} {op.suffix}</h4>
                   <span className="auto-step-type">{op.type}</span>

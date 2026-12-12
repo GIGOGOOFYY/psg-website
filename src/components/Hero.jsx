@@ -299,8 +299,8 @@ export default function Hero() {
           <h2 className="heading-xl">55 Years of<br /><em>Clarity</em> &amp; Strength</h2>
           <p className="body-lg">Pakistan's pioneer glass processing company — delivering innovative safety glass solutions for architecture, automotive, and security industries.</p>
           <div className="hero-actions">
-            <a href="#products" className="btn-primary">Explore Products <span className="btn-arrow">→</span></a>
-            <a href="#contact" className="btn-ghost">Request a Quote <span className="btn-arrow">→</span></a>
+            <a href="/#products" className="btn-primary">Explore Products <span className="btn-arrow">→</span></a>
+            <a href="/#contact" className="btn-ghost">Request a Quote <span className="btn-arrow">→</span></a>
           </div>
         </div>
         <canvas ref={particleCanvasRef} id="hero-particles" aria-hidden="true" style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:1 }} />

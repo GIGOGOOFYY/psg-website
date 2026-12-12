@@ -156,7 +156,7 @@ export default function Architectural() {
         </div>
 
         <div className="arch-milestone-cta" data-reveal style={{ textAlign: 'center', marginTop: '56px' }}>
-          <a href="#contact" className="btn-primary">Discuss Your Project →</a>
+          <a href="/#contact" className="btn-primary">Discuss Your Project →</a>
         </div>
 
       </div>

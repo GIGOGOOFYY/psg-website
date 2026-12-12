@@ -29,34 +29,34 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Products</h4>
             <ul className="footer-links">
-              <li><a href="#products">Tempered Glass</a></li>
-              <li><a href="#products">Laminated Glass</a></li>
-              <li><a href="#products">Double Glazing</a></li>
-              <li><a href="#solutions">Decorative Glass</a></li>
-              <li><a href="#solutions">Furniture Glass</a></li>
+              <li><a href="/#products">Tempered Glass</a></li>
+              <li><a href="/#products">Laminated Glass</a></li>
+              <li><a href="/#products">Double Glazing</a></li>
+              <li><a href="/#solutions">Decorative Glass</a></li>
+              <li><a href="/#solutions">Furniture Glass</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4>Technology</h4>
             <ul className="footer-links">
-              <li><a href="#technology">Tempering</a></li>
-              <li><a href="#technology">Lamination</a></li>
-              <li><a href="#technology">Drilling</a></li>
-              <li><a href="#technology">Grinding</a></li>
-              <li><a href="#technology">Double Glaze</a></li>
+              <li><a href="/technology">Tempering</a></li>
+              <li><a href="/technology">Lamination</a></li>
+              <li><a href="/technology">Drilling</a></li>
+              <li><a href="/technology">Grinding</a></li>
+              <li><a href="/technology">Double Glaze</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4>Company</h4>
             <ul className="footer-links">
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#history">Our History</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#clients">Clientele</a></li>
-              <li><a href="#career">Careers</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="/#about">About Us</a></li>
+              <li><a href="/#history">Our History</a></li>
+              <li><a href="/#projects">Projects</a></li>
+              <li><a href="/#clients">Clientele</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 

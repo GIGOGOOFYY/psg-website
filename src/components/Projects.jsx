@@ -26,7 +26,7 @@ export default function Projects() {
 
         <div className="projects-cat-grid" data-reveal>
 
-          <a className="pcat-card" href="#/projects/commercial">
+          <a className="pcat-card" href="/projects/commercial">
             <div className="pcat-num" aria-hidden="true">01</div>
             <div className="pcat-inner">
               <span className="label">Malls · Hospitals · Institutions</span>
@@ -39,7 +39,7 @@ export default function Projects() {
             </div>
           </a>
 
-          <a className="pcat-card" href="#/projects/residential">
+          <a className="pcat-card" href="/projects/residential">
             <div className="pcat-num" aria-hidden="true">02</div>
             <div className="pcat-inner">
               <span className="label">Villas · Bungalows · Private Homes</span>

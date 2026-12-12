@@ -33,11 +33,7 @@ export default function ProjectDetailPage({ category, slug }) {
       {/* Hero */}
       <div style={{ background: 'var(--white)', padding: '140px 0 64px', borderBottom: '1px solid var(--border)' }} data-reveal>
         <div className="container">
-          <a
-            href={`#/projects/${category}`}
-            className="sol-back"
-            onClick={e => { e.preventDefault(); window.location.hash = `#/projects/${category}` }}
-          >← Back to {catData.label}</a>
+          <a href={`/projects/${category}`} className="sol-back">← Back to {catData.label}</a>
           <span className="label" style={{ display: 'block', marginTop: '20px' }}>{project.type}</span>
           <h1 className="heading-xl" style={{ marginTop: '10px' }}>{project.name}</h1>
           <p className="body-lg" style={{ marginTop: '16px', maxWidth: '600px', color: 'var(--text-light)' }}>{project.location}</p>
@@ -115,9 +111,7 @@ export default function ProjectDetailPage({ category, slug }) {
           <span className="label">Start Your Project</span>
           <h2 className="heading-lg" style={{ marginTop: '12px' }}>Have a Similar Project?</h2>
           <p className="body-md" style={{ marginTop: '16px', color: 'var(--text-light)' }}>Get in touch with our team for specifications, site visits, and a detailed quotation.</p>
-          <a href="#contact" className="btn-primary" style={{ marginTop: '32px', display: 'inline-flex' }}
-            onClick={e => { e.preventDefault(); window.location.hash = '#contact'; setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80) }}
-          >Get In Touch →</a>
+          <a href="/#contact" className="btn-primary" style={{ marginTop: '32px', display: 'inline-flex' }}>Get In Touch →</a>
         </div>
       </div>
 

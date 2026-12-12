@@ -44,11 +44,7 @@ export default function ProjectsListPage({ category }) {
       {/* Hero */}
       <div style={{ background: 'var(--white)', padding: '140px 0 64px', borderBottom: '1px solid var(--border)' }} data-reveal>
         <div className="container">
-          <a
-            href="#projects"
-            className="sol-back"
-            onClick={e => { e.preventDefault(); window.location.hash = '#projects'; setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 80) }}
-          >← Back to Projects</a>
+          <a href="/#projects" className="sol-back">← Back to Projects</a>
           <span className="label" style={{ display: 'block', marginTop: '20px' }}>{data.sub}</span>
           <h1 className="heading-xl" style={{ marginTop: '10px' }}>{data.label}</h1>
         </div>
@@ -61,7 +57,7 @@ export default function ProjectsListPage({ category }) {
             <a
               key={p.slug}
               className="proj-row"
-              href={`#/projects/${category}/${p.slug}`}
+              href={`/projects/${category}/${p.slug}`}
               data-reveal
             >
               <span className="proj-row-num">{String(i + 1).padStart(2, '0')}</span>

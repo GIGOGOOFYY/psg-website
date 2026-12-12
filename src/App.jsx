@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation, useParams, useNavigate } from 'react-router-dom'
+import { HelmetProvider, Helmet } from 'react-helmet-async'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import TextReveal from './components/TextReveal'
@@ -6,7 +8,6 @@ import About from './components/About'
 import History from './components/History'
 import VisionMission from './components/VisionMission'
 import Products from './components/Products'
-
 import Architectural from './components/Architectural'
 import Automotive from './components/Automotive'
 import Security from './components/Security'
@@ -30,53 +31,60 @@ const MARQUEE_ITEMS = [
   'Fire Rated','Curved Glass','Façade Systems','Quality Certified','3rd Generation','ACM Cladding',
 ]
 
-const SOLUTION_SLUGS = ['facade','aluminum','acm','skylight','shopfronts','shower','railing','partition','furniture','hardware']
+// ─── Route Wrappers ─────────────────────────────────────────────────────────
 
-function getPage() {
-  const h = window.location.hash
-  if (h === '#/careers') return { type: 'careers' }
-  if (h === '#/security') return { type: 'security' }
-  if (h === '#/quality-care') return { type: 'quality-care' }
-  if (h === '#/technology') return { type: 'technology' }
-  if (h === '#/projects/commercial') return { type: 'projects', category: 'commercial' }
-  if (h === '#/projects/residential') return { type: 'projects', category: 'residential' }
-  const detailMatch = h.match(/^#\/projects\/(commercial|residential)\/(.+)$/)
-  if (detailMatch) return { type: 'project-detail', category: detailMatch[1], slug: detailMatch[2] }
-  for (const slug of SOLUTION_SLUGS) {
-    if (h === `#/solutions/${slug}`) return { type: 'solution', slug }
-  }
-  const autoMatch = h.match(/^#\/automotive\/(saif-lam|saif-curve|saif-tough|saif-cool)$/)
-  if (autoMatch) return { type: 'auto-product', slug: autoMatch[1] }
-  return { type: 'home' }
+function SolutionRoute() {
+  const { slug } = useParams()
+  useEffect(() => { window.scrollTo(0, 0) }, [slug])
+  return <><SolutionPage slug={slug} /><Footer /></>
 }
 
-function usePage() {
-  const [page, setPage] = useState(getPage)
-  useEffect(() => {
-    const handler = () => setPage(getPage())
-    window.addEventListener('hashchange', handler)
-    return () => window.removeEventListener('hashchange', handler)
-  }, [])
-  return page
+function ProjectsRoute() {
+  const { category } = useParams()
+  useEffect(() => { window.scrollTo(0, 0) }, [category])
+  return <ProjectsListPage category={category} />
 }
+
+function ProjectDetailRoute() {
+  const { category, slug } = useParams()
+  useEffect(() => { window.scrollTo(0, 0) }, [slug])
+  return <ProjectDetailPage category={category} slug={slug} />
+}
+
+function AutoProductRoute() {
+  const { slug } = useParams()
+  useEffect(() => { window.scrollTo(0, 0) }, [slug])
+  return <><AutomotiveProductPage slug={slug} /><Footer /></>
+}
+
+// ─── HomePage ────────────────────────────────────────────────────────────────
 
 function HomePage() {
+  const location = useLocation()
+
   useEffect(() => {
-    function scrollToHash() {
-      const hash = window.location.hash
-      if (hash && hash !== '#home' && !hash.startsWith('#/')) {
-        const id = hash.replace('#', '')
-        setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }, 80)
+    if (location.hash) {
+      const id = location.hash.replace('#', '')
+      if (id && id !== 'home') {
+        setTimeout(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+        }, 80)
       }
     }
-    scrollToHash()
-    window.addEventListener('hashchange', scrollToHash)
-    return () => window.removeEventListener('hashchange', scrollToHash)
-  }, [])
+  }, [location.hash])
 
   const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS]
   return (
     <>
+      <Helmet>
+        <title>Tempered &amp; Safety Glass Manufacturer in Pakistan | PSG</title>
+        <meta name="description" content="PSG manufactures tempered, laminated, and insulated glass for buildings and facades across Pakistan. Family-owned since 1969. Request a quote." />
+        <meta property="og:title" content="Tempered & Safety Glass Manufacturer in Pakistan | PSG" />
+        <meta property="og:description" content="Pakistan Safety Glass — leading manufacturer of architectural safety glass since 1969. Tempered, laminated, bullet-resistant, fire-rated, and energy-efficient glass." />
+        <meta property="og:url" content="https://www.pakistansafetyglass.com.pk/" />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://www.pakistansafetyglass.com.pk/" />
+      </Helmet>
       <Hero />
       <div className="marquee-wrap" aria-hidden="true">
         <div className="marquee-track">
@@ -100,13 +108,20 @@ function HomePage() {
   )
 }
 
+// ─── TechnologyPage ──────────────────────────────────────────────────────────
+
 function TechnologyPage() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   return (
     <>
+      <Helmet>
+        <title>Manufacturing Technology | Pakistan Safety Glass</title>
+        <meta name="description" content="State-of-the-art tempering, lamination, drilling, and double glaze manufacturing technology at PSG's Korangi, Karachi facility." />
+        <link rel="canonical" href="https://www.pakistansafetyglass.com.pk/technology" />
+      </Helmet>
       <div style={{ background: 'var(--white)', padding: '140px 0 64px', borderBottom: '1px solid var(--border)' }}>
         <div className="container">
-          <a href="#home" style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--green-600)', display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '20px' }}>← Back to Home</a>
+          <a href="/" style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '11px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: 'var(--green-600)', display: 'inline-flex', alignItems: 'center', gap: '6px', marginBottom: '20px' }}>← Back to Home</a>
           <span className="label" style={{ display: 'block' }}>Manufacturing Process</span>
           <h1 className="heading-xl" style={{ marginTop: '10px' }}>State-of-the-Art<br /><em style={{ fontStyle: 'italic', color: 'var(--green-700)' }}>Technology</em></h1>
           <p className="body-lg" style={{ maxWidth: '560px', marginTop: '20px' }}>Modern machinery and advanced methods — from raw float glass to finished architectural panels.</p>
@@ -117,6 +132,75 @@ function TechnologyPage() {
     </>
   )
 }
+
+// ─── CareersPage ─────────────────────────────────────────────────────────────
+
+function CareersPage() {
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <>
+      <Helmet>
+        <title>Careers at Pakistan Safety Glass | Join Our Team in Karachi</title>
+        <meta name="description" content="Join Pakistan Safety Glass — Karachi's leading glass manufacturer since 1969. Explore career opportunities in manufacturing, sales, and engineering." />
+        <link rel="canonical" href="https://www.pakistansafetyglass.com.pk/careers" />
+      </Helmet>
+      <Career />
+      <Footer />
+    </>
+  )
+}
+
+// ─── SecurityPageWrapper ──────────────────────────────────────────────────────
+
+function SecurityPageWrapper() {
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <>
+      <Helmet>
+        <title>Bullet-Resistant &amp; Fire Safety Glass | Pakistan Safety Glass</title>
+        <meta name="description" content="PSG manufactures bullet-resistant, blast-resistant, and fire-rated safety glass for vehicles, buildings, and high-security installations in Pakistan." />
+        <link rel="canonical" href="https://www.pakistansafetyglass.com.pk/security" />
+      </Helmet>
+      <SecurityPage />
+      <Footer />
+    </>
+  )
+}
+
+// ─── QualityCareWrapper ───────────────────────────────────────────────────────
+
+function QualityCareWrapper() {
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <>
+      <Helmet>
+        <title>Quality Care &amp; ISO Standards | Pakistan Safety Glass</title>
+        <meta name="description" content="PSG's quality management system — ISO certifications, testing processes, and manufacturing standards ensuring the highest glass quality since 1969." />
+        <link rel="canonical" href="https://www.pakistansafetyglass.com.pk/quality-care" />
+      </Helmet>
+      <QualityCarePage />
+      <Footer />
+    </>
+  )
+}
+
+// ─── 404 Page ─────────────────────────────────────────────────────────────────
+
+function NotFound() {
+  const navigate = useNavigate()
+  useEffect(() => { window.scrollTo(0, 0) }, [])
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--sage-bg)', textAlign: 'center', padding: '40px 20px' }}>
+      <Helmet><title>Page Not Found | Pakistan Safety Glass</title></Helmet>
+      <span className="label">404</span>
+      <h1 className="heading-lg" style={{ marginTop: '12px' }}>Page Not Found</h1>
+      <p className="body-lg" style={{ marginTop: '16px', color: 'var(--text-light)', maxWidth: '420px' }}>The page you're looking for doesn't exist or has been moved.</p>
+      <button className="btn-primary" style={{ marginTop: '32px' }} onClick={() => navigate('/')}>← Back to Home</button>
+    </div>
+  )
+}
+
+// ─── Cursor Effect ────────────────────────────────────────────────────────────
 
 function GlobalEffects() {
   useEffect(() => {
@@ -181,7 +265,6 @@ function GlobalEffects() {
         prevX = mx; prevY = my
       }
 
-      // Wide soft ribbon
       if (trail.length > 2) {
         for (let i = 1; i < trail.length; i++) {
           const p = trail[i - 1], c = trail[i]
@@ -193,7 +276,6 @@ function GlobalEffects() {
           ctx.lineWidth = ease * 28 + 3
           ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke()
         }
-        // Bright core
         for (let i = 1; i < trail.length; i++) {
           const p = trail[i - 1], c = trail[i]
           const age = (now - c.t) / 300
@@ -206,7 +288,6 @@ function GlobalEffects() {
         }
       }
 
-      // Droplets
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i]
         d.x += d.vx; d.y += d.vy
@@ -222,7 +303,6 @@ function GlobalEffects() {
         ctx.fillStyle = g; ctx.fill()
       }
 
-      // Cursor dot
       if (mx !== null) {
         ctx.beginPath(); ctx.arc(mx, my, 3.5, 0, Math.PI * 2)
         ctx.fillStyle = 'rgba(61,107,71,0.85)'; ctx.fill()
@@ -243,22 +323,94 @@ function GlobalEffects() {
   return null
 }
 
-export default function App() {
-  const page = usePage()
+// ─── Global JSON-LD Schema ────────────────────────────────────────────────────
+
+function GlobalSchema() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'LocalBusiness', 'ManufacturingBusiness'],
+        '@id': 'https://www.pakistansafetyglass.com.pk/#business',
+        'name': 'Pakistan Safety Glass',
+        'legalName': 'Pakistan Safety Glass Works (Pvt.) Ltd.',
+        'alternateName': 'PSG',
+        'url': 'https://www.pakistansafetyglass.com.pk/',
+        'foundingDate': '1969',
+        'description': "Pakistan Safety Glass is Pakistan's leading manufacturer of architectural safety glass — producing tempered, laminated, bullet-resistant, fire-rated, and energy-efficient glass since 1969.",
+        'telephone': '+92-21-35042275',
+        'email': 'info@pakistansafetyglass.com.pk',
+        'address': {
+          '@type': 'PostalAddress',
+          'streetAddress': 'Plot 58, Sector 28, Korangi Industrial Area',
+          'addressLocality': 'Karachi',
+          'addressRegion': 'Sindh',
+          'postalCode': '75180',
+          'addressCountry': 'PK',
+        },
+        'geo': {
+          '@type': 'GeoCoordinates',
+          'latitude': '24.84200',
+          'longitude': '67.12500',
+        },
+        'sameAs': [
+          'https://www.facebook.com/PakistanSafetyGlassWorks/',
+          'https://www.instagram.com/pakistansafetyglassworks/',
+          'https://www.linkedin.com/company/pakistan-safety-glass-works/',
+        ],
+        'logo': {
+          '@type': 'ImageObject',
+          'url': 'https://www.pakistansafetyglass.com.pk/logos/psg-logo-nav.png',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://www.pakistansafetyglass.com.pk/#website',
+        'url': 'https://www.pakistansafetyglass.com.pk/',
+        'name': 'Pakistan Safety Glass',
+        'publisher': { '@id': 'https://www.pakistansafetyglass.com.pk/#business' },
+      },
+    ],
+  }
+
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+  )
+}
+
+// ─── App Root ─────────────────────────────────────────────────────────────────
+
+function AppContent() {
   return (
     <>
       <GlobalEffects />
       <GlobalParticles />
-      <Navbar currentPage={page.type} />
-      {page.type === 'careers' && <><Career /><Footer /></>}
-      {page.type === 'security' && <><SecurityPage /><Footer /></>}
-      {page.type === 'quality-care' && <><QualityCarePage /><Footer /></>}
-      {page.type === 'technology' && <TechnologyPage />}
-      {page.type === 'solution' && <><SolutionPage slug={page.slug} /><Footer /></>}
-      {page.type === 'projects' && <ProjectsListPage category={page.category} />}
-      {page.type === 'project-detail' && <ProjectDetailPage category={page.category} slug={page.slug} />}
-      {page.type === 'auto-product' && <><AutomotiveProductPage slug={page.slug} /><Footer /></>}
-      {page.type === 'home' && <HomePage />}
+      <GlobalSchema />
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/careers" element={<CareersPage />} />
+        <Route path="/security" element={<SecurityPageWrapper />} />
+        <Route path="/quality-care" element={<QualityCareWrapper />} />
+        <Route path="/technology" element={<TechnologyPage />} />
+        <Route path="/solutions/:slug" element={<SolutionRoute />} />
+        <Route path="/projects/:category" element={<ProjectsRoute />} />
+        <Route path="/projects/:category/:slug" element={<ProjectDetailRoute />} />
+        <Route path="/automotive/:slug" element={<AutoProductRoute />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <HelmetProvider>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </HelmetProvider>
   )
 }

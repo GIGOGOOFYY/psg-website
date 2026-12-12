@@ -215,7 +215,7 @@ export default function SolutionPage({ slug }) {
       {/* Hero */}
       <div className="sol-hero" data-reveal style={{ background: 'var(--white)', borderBottom: '1px solid var(--border)', padding: '100px 0 40px' }}>
         <div className="container">
-          <a href="#solutions" className="sol-back" onClick={e => { e.preventDefault(); window.location.hash = '#solutions'; setTimeout(() => { document.getElementById('solutions')?.scrollIntoView({ behavior: 'smooth' }) }, 80) }}>← Back to Solutions</a>
+          <a href="/#solutions" className="sol-back">← Back to Solutions</a>
           <span className="label" style={{ marginTop: '16px', display: 'block' }}>{data.label}</span>
           <h1 className="heading-lg sol-hero-title" style={{ marginTop: '8px' }}>{data.title}</h1>
           <p className="sol-tagline" style={{ marginTop: '8px' }}>{data.tagline}</p>
@@ -303,7 +303,7 @@ export default function SolutionPage({ slug }) {
           <div className="sol-cta-box" data-reveal data-delay="200">
             <h3 className="heading-md">Ready to discuss<br />your project?</h3>
             <p className="body-md" style={{ marginTop: '12px' }}>Our team is available to provide specifications, site visits, and detailed quotations.</p>
-            <a href="#contact" className="btn-primary" style={{ marginTop: '28px', display: 'inline-flex' }}>Get In Touch →</a>
+            <a href="/#contact" className="btn-primary" style={{ marginTop: '28px', display: 'inline-flex' }}>Get In Touch →</a>
           </div>
         </div>
       </div>

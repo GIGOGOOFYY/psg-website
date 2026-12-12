@@ -50,7 +50,7 @@ export default function Career() {
           <p className="body-lg" style={{ maxWidth: '560px', marginTop: '20px' }}>
             Pakistan Safety Glass is always looking for passionate, skilled people. Work on landmark projects, learn from the best, and grow with a 55-year-old family legacy.
           </p>
-          <a href="#home" className="btn-ghost" style={{ marginTop: '32px', display: 'inline-flex' }}>
+          <a href="/" className="btn-ghost" style={{ marginTop: '32px', display: 'inline-flex' }}>
             ← Back to Home
           </a>
         </div>
