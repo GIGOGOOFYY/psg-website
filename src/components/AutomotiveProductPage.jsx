@@ -112,7 +112,7 @@ const productData = {
     specs: [
       { label: 'Process', value: 'Thermal Tempering' },
       { label: 'Standard', value: 'ECE R43 / EN 12150 / BS 6206' },
-      { label: 'Thickness Range', value: '3 mm – 19 mm' },
+      { label: 'Thickness Range', value: '4 mm – 12 mm' },
       { label: 'Surface Stress', value: '≥ 90 MPa (fully tempered)' },
     ],
     applications: [

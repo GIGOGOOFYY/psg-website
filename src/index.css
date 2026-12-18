@@ -552,8 +552,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .auto-prod-num { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; color: var(--green-400); letter-spacing: 3px; display: block; margin-bottom: 8px; }
 .auto-prod-tagline { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--green-600); font-style: italic; margin-top: 12px; }
 .auto-prod-suffix { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; letter-spacing: 6px; font-style: normal; line-height: 1; vertical-align: middle; pointer-events: none; user-select: none; }
-.auto-prod-suffix .bg-letter { color: rgba(61,107,71,0.07); pointer-events: auto; transition: color 0.35s cubic-bezier(0.4,0,0.2,1); }
-.auto-prod-suffix .bg-letter:hover { color: rgba(61,107,71,0.22); }
+.auto-prod-suffix .bg-letter { color: var(--green-700); pointer-events: auto; transition: color 0.35s cubic-bezier(0.4,0,0.2,1); }
+.auto-prod-suffix .bg-letter:hover { color: var(--text-dark); }
 
 .auto-prod-body { background: var(--sage-bg); padding: 80px 0 100px; }
 .auto-prod-grid { display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: start; margin-bottom: 80px; }
