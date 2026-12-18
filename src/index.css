@@ -261,16 +261,25 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .arch-sol-rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--border); transform: translateX(-50%); z-index: 0; }
 .arch-sol-line-progress { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--green-700) 0%, var(--green-400) 100%); transform: translateX(-50%) scaleY(0); transform-origin: top center; z-index: 1; will-change: transform; }
 
-.arch-sol-item { display: flex; align-items: flex-start; margin-bottom: 60px; position: relative; z-index: 2; }
+.arch-sol-item { display: flex; align-items: center; margin-bottom: 60px; position: relative; z-index: 2; }
 .arch-sol-item.left  { flex-direction: row-reverse; text-align: right; }
 .arch-sol-item.right { flex-direction: row; text-align: left; }
 .arch-sol-item.left .arch-sol-card { align-items: flex-end; }
 
-.arch-sol-card { display: flex; flex-direction: column; width: 50%; padding: 0 40px; text-decoration: none; color: inherit; transition: opacity 0.5s ease, transform 0.5s ease; }
-.arch-sol-row-hidden  { opacity: 0; transform: translateY(18px); }
-.arch-sol-row-visible { opacity: 1; transform: translateY(0); }
+.arch-sol-card { display: flex; flex-direction: column; width: 50%; padding: 0 40px; text-decoration: none; color: inherit; transition: opacity 0.6s ease, transform 0.6s ease; }
+.arch-sol-visual { display: block; width: 50%; padding: 0 40px; transition: opacity 0.6s ease, transform 0.6s ease; }
+.arch-sol-visual img { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 30px rgba(30,43,31,0.12); border: 1px solid var(--border); }
 
-.arch-sol-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sage-bg); border: 2px solid var(--green-300); position: absolute; left: 50%; top: 8px; transform: translateX(-50%); transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; z-index: 3; }
+.arch-sol-item.arch-sol-row-hidden  .arch-sol-card,
+.arch-sol-item.arch-sol-row-hidden  .arch-sol-visual { opacity: 0; transform: translateY(18px); }
+.arch-sol-item.arch-sol-row-visible .arch-sol-card,
+.arch-sol-item.arch-sol-row-visible .arch-sol-visual { opacity: 1; transform: translateY(0); }
+.arch-sol-item.left.arch-sol-row-hidden   .arch-sol-visual { transform: translateX(14px); }
+.arch-sol-item.right.arch-sol-row-hidden  .arch-sol-visual { transform: translateX(-14px); }
+.arch-sol-item.left.arch-sol-row-visible  .arch-sol-visual,
+.arch-sol-item.right.arch-sol-row-visible .arch-sol-visual { transform: translateX(0); }
+
+.arch-sol-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sage-bg); border: 2px solid var(--green-300); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; z-index: 3; }
 .arch-sol-dot-active { background: var(--green-700); border-color: var(--green-700); box-shadow: 0 0 0 4px rgba(61,107,71,0.12); }
 
 .arch-sol-card-icon { width: 44px; height: 44px; border-radius: 4px; background: rgba(61,107,71,0.06); border: 1px solid rgba(61,107,71,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 12px; }
@@ -278,10 +287,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .arch-sol-card-icon svg { width: 22px; height: 22px; stroke: var(--green-700); }
 .arch-sol-card-body { flex: 1; }
 .arch-sol-num { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green-600); display: block; margin-bottom: 6px; }
-.arch-sol-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--text-dark); margin-bottom: 6px; }
+.arch-sol-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--green-700); letter-spacing: 0.3px; margin-bottom: 8px; }
 .arch-sol-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
 .arch-sol-arrow { font-size: 16px; color: var(--green-600); margin-top: 12px; display: block; transition: transform 0.25s; }
 .arch-sol-card:hover .arch-sol-arrow { transform: translateX(4px); }
+.arch-sol-visual:hover img { box-shadow: 0 14px 36px rgba(30,43,31,0.18); }
 
 /* Saif chip row in Automotive section */
 .auto-saif-row { display: flex; gap: 2px; margin-top: 32px; flex-wrap: wrap; }
@@ -647,8 +657,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .arch-sol-rail, .arch-sol-line-progress { display: none; }
   .arch-sol-item, .arch-sol-item.left, .arch-sol-item.right { flex-direction: column; text-align: left; gap: 12px; }
   .arch-sol-item.left .arch-sol-card { align-items: flex-start; }
-  .arch-sol-card { width: 100%; padding: 0; }
-  .arch-sol-row-hidden { opacity: 1; transform: none; }
+  .arch-sol-card { width: 100%; padding: 0; order: 2; }
+  .arch-sol-visual { width: 100%; padding: 0; order: 1; }
+  .arch-sol-visual img { height: 170px; }
+  .arch-sol-item.arch-sol-row-hidden .arch-sol-card,
+  .arch-sol-item.arch-sol-row-hidden .arch-sol-visual { opacity: 1; transform: none; }
+  .arch-sol-title { font-size: 26px; }
   .arch-sol-dot { display: none; }
 
 .auto-steps-row { grid-template-columns: 1fr; }
