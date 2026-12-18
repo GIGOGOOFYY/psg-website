@@ -79,7 +79,8 @@ const productData = {
       { label: 'Process', value: 'Hot-Bending + Thermal Tempering' },
       { label: 'Standard', value: 'ECE R43 / EN 12150' },
       { label: 'Thickness Range', value: '4 mm – 12 mm' },
-      { label: 'Bend Radius', value: 'R 1,000 mm – R 10,000 mm' },
+      { label: 'Min Radius', value: 'R 1,000 mm' },
+      { label: 'Max Radius', value: 'R 10,000 mm' },
     ],
     applications: [
       {
