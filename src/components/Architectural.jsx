@@ -132,11 +132,7 @@ export default function Architectural() {
 
   return (
     <section className="arch" id="solutions" ref={sectionRef}>
-      <div className="arch-bg-text" aria-hidden="true">
-        <span className="arch-bg-text-inner">
-          {'Solutions'.split('').map((ch, i) => <span className="bg-letter" key={i}>{ch}</span>)}
-        </span>
-      </div>
+      <div className="arch-bg-text" aria-hidden="true">Solutions</div>
       <div className="container">
 
         <div className="arch-milestone-header" data-reveal>
