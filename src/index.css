@@ -246,7 +246,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* ── ARCH / AUTO / SECURITY WATERMARK ── */
 .arch { background: var(--white); padding: 100px 0; position: relative; overflow: hidden; }
 .arch-bg-text, .auto-bg-text, .bullet-bg-text { position: absolute; left: 0; right: 0; top: 36px; font-family: 'Cormorant Garamond', serif; font-size: clamp(80px,12vw,180px); font-weight: 300; color: rgba(61,107,71,0.055); line-height: 1; pointer-events: none; user-select: none; white-space: nowrap; padding-left: 40px; z-index: 4; }
-.arch-bg-text { padding-left: 0; left: 50%; transform: translateX(-30%); top: 60px; }
+.arch-bg-text { padding-left: 0; left: 50%; transform: translateX(-30%); top: 60px; color: rgba(61,107,71,0.14); }
 .auto-inline-ghost-wrap { position: relative; }
 .auto-inline-ghost .bg-letter:hover { color: rgba(61,107,71,0.28); }
 .auto-inline-ghost { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 56px); font-weight: 300; color: rgba(61,107,71,0.07); line-height: 0.85; vertical-align: middle; pointer-events: none; user-select: none; display: inline-block; letter-spacing: 2px; }.bg-letter { pointer-events: auto; display: inline-block; color: inherit; transition: color 0.35s cubic-bezier(0.4,0,0.2,1); }
