@@ -21,10 +21,10 @@ const productData = {
     type: 'Laminated Glass',
     bgWord: 'LAM',
     tagline: 'Safety, Silence & Protection',
-    desc: 'Saif Lam is PSG\'s premium laminated glass — bonding two or more glass layers with a PVB interlayer so glass holds together on impact, eliminating dangerous shards. Used across automotive windscreens, architectural facades, skylights, and security glazing.',
+    desc: 'Saif Lam is PSG\'s premium laminated glass — bonding two or more glass layers with a PVB interlayer so glass holds together on impact, eliminating dangerous shards. Used across automotive windscreens, architectural facades, skylights, and security glazing. Where additional safety and impact resistance is required, SGP (ionoplast) interlayers are used instead — offering roughly 5× the tear strength and up to 100× the stiffness of standard PVB.',
     features: [
       { label: 'Safety', value: 'Holds together on impact — no dangerous shard scatter' },
-      { label: 'Acoustic', value: 'PVB interlayer reduces road and wind noise by up to 5dB' },
+      { label: 'Acoustic', value: 'PVB interlayer reduces road and wind noise by up to 15dB' },
       { label: 'UV Protection', value: 'Blocks 99% of UV radiation, protecting occupants and interiors' },
       { label: 'Optical Clarity', value: 'High-clarity float glass base for undistorted vision' },
       { label: 'Customisation', value: 'Available tinted, solar-control, or with embedded antenna' },
@@ -32,8 +32,8 @@ const productData = {
     specs: [
       { label: 'Construction', value: 'Float Glass + PVB Interlayer' },
       { label: 'Standard', value: 'ECE R43 / ANSI Z26.1 / BS EN ISO 12543' },
-      { label: 'Thickness Range', value: '4.76 mm – 10 mm' },
-      { label: 'Interlayer', value: '0.38 mm – 1.52 mm PVB' },
+      { label: 'Thickness Range', value: '6.38 mm – 90 mm' },
+      { label: 'Interlayer', value: '0.38 mm – 2.28 mm PVB' },
     ],
     applications: [
       {
