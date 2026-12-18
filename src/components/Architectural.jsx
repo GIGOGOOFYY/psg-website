@@ -155,7 +155,6 @@ export default function Architectural() {
               ref={el => rowRefs.current[i] = el}
             >
               <a className="arch-sol-card" href={item.href}>
-                <div className="arch-sol-card-icon">{item.icon}</div>
                 <div className="arch-sol-card-body">
                   <span className="arch-sol-num">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="arch-sol-title">{item.title}</h3>
