@@ -254,7 +254,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .bullet-bg-text .bg-letter:hover { color: rgba(61,107,71,0.22); }
 .arch-bg-text .bg-letter:hover { color: var(--text-dark); }
 /* Solutions scroll-driven timeline */
-.arch-milestone-header { position: relative; z-index: 1; margin-bottom: 64px; }
+.arch-milestone-header { position: relative; z-index: 1; margin-bottom: 64px; pointer-events: none; }
 .arch-milestone-cta { position: relative; z-index: 1; }
 
 .arch-sol-track { position: relative; max-width: 860px; margin: 0 auto; }
