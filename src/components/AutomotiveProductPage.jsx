@@ -160,15 +160,17 @@ const productData = {
     desc: 'Saif Cool is PSG\'s double glazed insulating glass unit (IGU) — two panes of glass sealed with a dehydrated air or argon-filled spacer. Engineered to cut heat transfer, reduce noise, and lower energy consumption across commercial and residential buildings.',
     features: [
       { label: 'Thermal Insulation', value: 'Low U-values reduce heat gain and loss — ideal for Pakistan\'s extreme climate' },
-      { label: 'Acoustic Control', value: 'Air or argon gap absorbs sound waves, reducing noise transmission significantly' },
+      { label: 'Solar Control', value: 'Sun-Guard Solar glazing cuts visible light transmission to 18% and solar heat gain (SHGC) to 0.20 — ideal for high solar-exposure facades' },
+      { label: 'Acoustic Control', value: 'Air or argon gap gives high resistance to sound transmission' },
       { label: 'Energy Saving', value: 'Reduces air-conditioning load and operating costs in commercial buildings' },
-      { label: 'Anti-Condensation', value: 'Inner pane stays at room temperature, preventing surface condensation' },
+      { label: 'Anti-Condensation', value: 'Inner pane stays at room temperature, preventing surface condensation and dew formation' },
       { label: 'Customisable', value: 'Available with Low-E coatings, tinted glass, or laminated inner pane' },
     ],
     specs: [
       { label: 'Construction', value: '4mm–12mm Glass + Spacer + 4mm–12mm Glass' },
+      { label: 'Air Gap', value: '6 mm, 9 mm, or 12 mm spacer' },
       { label: 'Gap Fill', value: 'Dehydrated Air or Argon' },
-      { label: 'U-Value', value: 'From 1.1 W/m²K (with Low-E)' },
+      { label: 'U-Value', value: '0.41 – 0.48 W/m²K (clear to solar-control IGU)' },
       { label: 'Standard', value: 'EN 1279 / BS 5713' },
     ],
     applications: [
