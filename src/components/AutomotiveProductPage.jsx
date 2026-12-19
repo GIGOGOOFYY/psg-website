@@ -75,7 +75,7 @@ const productData = {
     desc: 'Saif Curve is PSG\'s bend-tempered glass — shaped under precise heat forming to match exact curvatures, then thermally tempered for 4–5× the strength of ordinary glass. Used in curved automotive glazing and bold architectural forms.',
     features: [
       { label: 'Precision Forming', value: 'Computer-controlled bending for exact curvature match' },
-      { label: 'Thermal Strength', value: '4–5× stronger than annealed glass after tempering' },
+      { label: 'Thermal Strength', value: 'Carries all the properties of flat tempered safety glass — 4–5× stronger than annealed glass after tempering' },
       { label: 'Safe Breakage', value: 'Shatters into small, blunt granules — not sharp shards' },
       { label: 'Aerodynamics', value: 'Smooth curves reduce drag and wind noise' },
       { label: 'Optical Quality', value: 'Distortion-free viewing across the curved surface' },
@@ -86,6 +86,8 @@ const productData = {
       { label: 'Thickness Range', value: '4 mm – 12 mm' },
       { label: 'Min Radius', value: 'R 1,000 mm' },
       { label: 'Max Radius', value: 'R 10,000 mm' },
+      { label: 'Min Size', value: '100 mm × 300 mm' },
+      { label: 'Max Size', value: '2440 mm × 4876 mm' },
     ],
     applications: [
       {
@@ -96,7 +98,12 @@ const productData = {
       {
         sector: 'Architectural',
         icon: '🏢',
-        uses: ['Curved Facades', 'Barrel Vault Skylights', 'Curved Balustrades', 'Feature Walls'],
+        uses: ['Curved Facades', 'Barrel Vault Skylights', 'Curved Balustrades', 'Feature Walls', 'Building Corners'],
+      },
+      {
+        sector: 'Retail & Interior',
+        icon: '🏬',
+        uses: ['Curved Shower Screens', 'Display Windows', 'Display Showcases'],
       },
     ],
   },
