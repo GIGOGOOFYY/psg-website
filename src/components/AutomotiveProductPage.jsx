@@ -104,10 +104,12 @@ const productData = {
     tagline: 'Strength Under Stress',
     desc: 'Saif Tough is PSG\'s thermally tempered glass — the most versatile glass in our range. Rapid heating and cooling induces compressive surface stress giving 4–5× the impact resistance of standard glass. Used across automotive, architectural, and interior applications.',
     features: [
-      { label: 'Impact Resistance', value: '4–5× stronger than standard glass under mechanical stress' },
-      { label: 'Thermal Stability', value: 'Withstands temperature differentials of up to 250°C' },
+      { label: 'Impact Resistance', value: '4–5× stronger than standard glass under mechanical stress — withstands fracture at roughly 60 ft/s impact velocity vs 30 ft/s for annealed glass' },
+      { label: 'Breaking Strength', value: 'Typical breaking stress of ~25,000 psi, more than 4× that of annealed glass (~6,000 psi) of the same thickness' },
+      { label: 'Thermal Stability', value: 'Withstands temperature gradients of up to 150K across the pane (vs 40K for annealed) and continuous service temperatures of 200–300°C' },
       { label: 'Safe Breakage', value: 'Disintegrates into small granular pieces on failure' },
       { label: 'Edge Strength', value: 'Polished and seamed edges for superior edge durability' },
+      { label: 'Finishes Available', value: 'Clear, tinted, reflective, and Low-E coated options' },
       { label: 'Versatile', value: 'Used across automotive, architectural, and interior applications' },
     ],
     specs: [
@@ -115,6 +117,8 @@ const productData = {
       { label: 'Standard', value: 'ECE R43 / EN 12150 / BS 6206' },
       { label: 'Thickness Range', value: '4 mm – 12 mm' },
       { label: 'Surface Stress', value: '≥ 90 MPa (fully tempered)' },
+      { label: 'Min Size', value: '100 mm × 300 mm' },
+      { label: 'Max Size', value: '2440 mm × 4876 mm' },
     ],
     applications: [
       {
