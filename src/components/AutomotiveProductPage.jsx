@@ -23,17 +23,22 @@ const productData = {
     tagline: 'Safety, Silence & Protection',
     desc: 'Saif Lam is PSG\'s premium laminated glass — bonding two or more glass layers with a PVB interlayer so glass holds together on impact, eliminating dangerous shards. Used across automotive windscreens, architectural facades, skylights, and security glazing. Where additional safety and impact resistance is required, SGP (ionoplast) interlayers are used instead — offering roughly 5× the tear strength and up to 100× the stiffness of standard PVB.',
     features: [
-      { label: 'Safety', value: 'Holds together on impact — no dangerous shard scatter' },
+      { label: 'Safety', value: 'Holds together on impact — stays intact and keeps providing a measure of protection until the broken pane is replaced' },
       { label: 'Acoustic', value: 'PVB interlayer reduces road and wind noise by up to 15dB' },
       { label: 'UV Protection', value: 'Blocks 99% of UV radiation, protecting occupants and interiors' },
       { label: 'Optical Clarity', value: 'High-clarity float glass base for undistorted vision' },
+      { label: 'Fire Behavior', value: 'Not fire-rated, but resists disintegration far longer than annealed glass — confining fire and buying extra time for evacuation' },
+      { label: 'Base Glass Options', value: 'Available with annealed, tempered, heat-strengthened, tinted, ceramic-coated, reflective, or Low-E base glass' },
+      { label: 'Field Workability', value: 'Laminate made with annealed glass can still be cut, drilled, or notched on site — unlike tempered glass' },
       { label: 'Customisation', value: 'Available tinted, solar-control, or with embedded antenna' },
     ],
     specs: [
       { label: 'Construction', value: 'Float Glass + PVB Interlayer' },
-      { label: 'Standard', value: 'ECE R43 / ANSI Z26.1 / BS EN ISO 12543' },
+      { label: 'Standard', value: 'ECE R43 / ANSI Z26.1 / BS EN ISO 12543 / BS 6206 / ANSI Z97' },
       { label: 'Thickness Range', value: '6.38 mm – 90 mm' },
       { label: 'Interlayer', value: '0.38 mm – 2.28 mm PVB' },
+      { label: 'Min Size', value: '150 mm × 150 mm' },
+      { label: 'Max Size', value: '2134 mm × 3657 mm' },
     ],
     applications: [
       {
